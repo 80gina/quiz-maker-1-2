@@ -1,0 +1,62 @@
+# 영드림 퀴즈 공방 (미션 1-2)
+
+영드림스터디카페의 방탈출형 퀴즈 이벤트에 쓸 퀴즈를 만들고 관리하는 React 웹앱입니다.
+
+- 배포 URL: **아직 배포 전**
+- 보고서: [docs/보고서.md](docs/보고서.md)
+- 검사 기록: [docs/verification.md](docs/verification.md)
+
+## 기술 스택
+
+React 19 · React Router 7 · Vite · Supabase · 순수 CSS (JavaScript)
+
+## 실행 방법
+
+Node.js가 필요합니다.
+
+```bash
+npm install
+npm run dev
+```
+
+화면에 나온 주소(`http://localhost:5173`)를 엽니다. Supabase를 연결하기 전에는 **연습 모드**로 열리고, 데이터가 이 브라우저에만 저장됩니다.
+
+## Supabase 연결
+
+1. https://supabase.com 에서 가입하고 새 프로젝트를 만듭니다.
+2. SQL Editor에 [supabase/schema.sql](supabase/schema.sql) 내용을 붙여넣고 Run을 누릅니다.
+3. `.env.example`을 복사해 `.env`로 이름을 바꿉니다.
+4. 대시보드에서 Project URL과 publishable(anon) 키를 복사해 `.env`에 넣습니다. **secret(service_role) 키는 넣지 않습니다.**
+5. `npm run dev`를 다시 실행합니다. 노란 "연습 모드" 줄이 사라지면 연결된 것입니다.
+
+> 과제용이라 로그인 없이 누구나 읽고 쓸 수 있게 설정합니다. 실제 개인정보나 실제 행사 정답은 넣지 마세요.
+
+## 배포 (Vercel)
+
+1. 이 폴더를 GitHub 저장소에 올립니다. `.env`는 올라가지 않습니다.
+2. https://vercel.com 에서 그 저장소를 Import 합니다.
+3. Environment Variables에 `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`를 입력한 뒤 Deploy 합니다.
+4. 배포 주소에서 목록·상세·등록·수정·삭제를 모두 눌러 확인합니다.
+
+## 화면 주소
+
+| 주소 | 화면 |
+|---|---|
+| `/` | 홈 |
+| `/quizzes` | 퀴즈 목록 (검색, 유형 필터) |
+| `/quizzes/new` | 퀴즈 등록 |
+| `/quizzes/:id` | 퀴즈 상세 (직접 풀어보기, 삭제) |
+| `/quizzes/:id/edit` | 퀴즈 수정 |
+| `/about` | 소개 |
+| 그 밖의 주소 | 404 |
+
+## 폴더 구조
+
+```
+src/
+  pages/        주소 하나에 해당하는 화면 7개
+  components/   여러 화면에서 다시 쓰는 부품
+  hooks/        데이터를 불러오는 커스텀 훅 (useQuizzes, useQuiz, useAsync)
+  lib/          저장소 연결(quizApi), 연습 모드, 입력 검증 규칙
+supabase/schema.sql   테이블 만드는 SQL
+```

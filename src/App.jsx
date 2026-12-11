@@ -1,0 +1,25 @@
+import { Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout.jsx";
+import HomePage from "./pages/HomePage.jsx";
+import QuizListPage from "./pages/QuizListPage.jsx";
+import QuizDetailPage from "./pages/QuizDetailPage.jsx";
+import QuizNewPage from "./pages/QuizNewPage.jsx";
+import QuizEditPage from "./pages/QuizEditPage.jsx";
+import AboutPage from "./pages/AboutPage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
+
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/quizzes" element={<QuizListPage />} />
+        <Route path="/quizzes/new" element={<QuizNewPage />} />
+        <Route path="/quizzes/:id" element={<QuizDetailPage />} />
+        <Route path="/quizzes/:id/edit" element={<QuizEditPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  );
+}

@@ -1,0 +1,61 @@
+# 1-2 실행 기록
+
+## 빌드 (npm run build)
+
+```text
+
+> quiz-maker-1-2@1.0.0 build
+> vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 91 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:  0.29 kB
+dist/assets/index-R7EOf7Ao.css    3.47 kB │ gzip:  1.34 kB
+dist/assets/index-DgtQrG_s.js   280.85 kB │ gzip: 89.44 kB
+
+✓ built in 608ms
+```
+
+## 브라우저 검사
+
+실제 Supabase가 아니라, 같은 모양으로 응답하는 가짜 서버를 Playwright로 흉내 내어 검사했습니다. 실제 Supabase 연결과 배포 환경 검사는 **미실행**입니다.
+
+```text
+통과 빈 목록 안내
+통과 필수값 오류 3개 표시
+통과 검증 실패 때 서버 요청 없음
+통과 입력하면 미리보기가 바뀜
+통과 저장 실패가 화면에 표시
+통과 실패 후 입력값 유지
+통과 제출 중 버튼 비활성화
+통과 등록 성공 알림
+통과 등록 후 상세로 이동
+통과 오답 표시
+통과 정답 표시(띄어쓰기 무시)
+통과 힌트 보기
+통과 상세 주소를 새로고침해도 열림
+통과 수정 폼에 기존 값
+통과 수정 알림
+통과 원격 데이터가 수정됨
+통과 목록에 보임
+통과 검색 결과 없음 안내
+통과 유형 필터
+통과 카드를 누르면 상세
+통과 삭제 실패 표시
+통과 삭제 알림
+통과 삭제 후 목록으로, 빈 목록
+통과 지운 퀴즈 주소
+통과 로딩 표시
+통과 불러오기 실패 안내
+통과 다시 시도하면 복구
+통과 홈
+통과 소개 화면
+통과 없는 주소는 404 화면
+통과 너비 3종에서 넘침 검사 끝
+통과 자바스크립트 오류 없음
+통과 배포판에 환경변수가 없으면 연습 모드가 아니라 오류
+=== 통과 33, 실패 0 []
+```
