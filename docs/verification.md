@@ -21,7 +21,7 @@ dist/assets/index-DgtQrG_s.js   280.85 kB │ gzip: 89.44 kB
 
 ## 브라우저 검사
 
-실제 Supabase가 아니라, 같은 모양으로 응답하는 가짜 서버를 Playwright로 흉내 내어 검사했습니다. 실제 Supabase 연결과 배포 환경 검사는 **미실행**입니다.
+실제 Supabase가 아니라, 같은 모양으로 응답하는 가짜 서버를 Playwright로 흉내 내어 검사했습니다. 실제 Supabase 연결과 배포 환경 검사는 아래 "배포 주소 검사"에 따로 적었습니다.
 
 ```text
 통과 빈 목록 안내
@@ -58,4 +58,19 @@ dist/assets/index-DgtQrG_s.js   280.85 kB │ gzip: 89.44 kB
 통과 자바스크립트 오류 없음
 통과 배포판에 환경변수가 없으면 연습 모드가 아니라 오류
 === 통과 33, 실패 0 []
+```
+
+## 배포 주소 검사
+
+대상은 https://quiz-maker-1-2.vercel.app (Vercel, 실제 Supabase 연결)이고, Playwright + Microsoft Edge로 검사했습니다. 시험용 퀴즈는 검사 끝에 삭제했습니다.
+
+```text
+연습 모드 안내 보임: False
+실제 DB 퀴즈: True True
+만들기 성공
+수정 성공
+삭제 성공, 남은 시험 글: 0
+상세 새로고침 성공
+375 가로 넘침: False
+최종 오류: []
 ```

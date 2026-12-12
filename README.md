@@ -2,7 +2,7 @@
 
 영드림스터디카페의 방탈출형 퀴즈 이벤트에 쓸 퀴즈를 만들고 관리하는 React 웹앱입니다.
 
-- 배포 URL: **아직 배포 전**
+- 배포 URL: https://quiz-maker-1-2.vercel.app
 - 보고서: [docs/보고서.md](docs/보고서.md)
 - 검사 기록: [docs/verification.md](docs/verification.md)
 
