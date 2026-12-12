@@ -56,3 +56,29 @@ ul { padding-left: 1.2rem; }
 .toast-area { position: fixed; left: 0; right: 0; bottom: 1.2rem; display: flex; justify-content: center; pointer-events: none; }
 .toast { background: #22252e; color: #fff; border-radius: 999px; padding: 0.55rem 1.2rem; }
 @media (min-width: 760px) { .form-layout { grid-template-columns: 3fr 2fr; align-items: start; } }
+
+/* 방탈출 게임 */
+.header nav { flex-wrap: wrap; }
+.intro { display: grid; gap: 1.2rem; }
+.intro img, .finish img { display: block; width: 100%; max-width: 340px; margin: 0 auto; border-radius: 14px; }
+.finish { text-align: center; }
+.finish > * + * { margin-top: 0.8rem; }
+.finish .actions { justify-content: center; }
+.game { display: grid; gap: 1.2rem; }
+.mission__question { margin: 0.5rem 0 0.9rem; font-size: 1.08rem; }
+.mission__choices { display: grid; gap: 0.5rem; }
+.mission__hint { margin-top: 0.8rem; }
+.letters { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.letters b { background: #d3efd9; border-radius: 8px; padding: 0.1rem 0.55rem; }
+.maze { position: relative; width: 100%; max-width: 440px; margin: 0 auto; container-type: inline-size; }
+.maze img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.maze__spot { position: absolute; transform: translate(-50%, -50%); width: 22.5%; height: 6.8%; display: flex; align-items: center; justify-content: center; background: #fffdf5; border: 2px solid #5b4527; border-radius: 12px; font-weight: 800; font-size: 4.4cqw; color: #2f4a1f; }
+.maze__spot--done { background: #d3efd9; }
+.maze__spot--now { background: #d9772f; border-color: #8c4512; color: #fff; }
+.maze__spot--locked { color: #857c6c; }
+.maze__spot--off { background: #f1ead9; }
+@media (min-width: 760px) {
+  .intro { grid-template-columns: 2fr 3fr; align-items: start; }
+  .game { grid-template-columns: 1fr 440px; align-items: start; }
+  .game__side { position: sticky; top: 1rem; }
+}

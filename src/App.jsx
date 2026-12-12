@@ -6,6 +6,7 @@ import QuizDetailPage from "./pages/QuizDetailPage.jsx";
 import QuizNewPage from "./pages/QuizNewPage.jsx";
 import QuizEditPage from "./pages/QuizEditPage.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
+import GamePage from "./pages/GamePage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="/quizzes/new" element={<QuizNewPage />} />
         <Route path="/quizzes/:id" element={<QuizDetailPage />} />
         <Route path="/quizzes/:id/edit" element={<QuizEditPage />} />
+        <Route path="/game" element={<GamePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

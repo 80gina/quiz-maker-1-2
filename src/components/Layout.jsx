@@ -9,6 +9,7 @@ export default function Layout() {
         <nav aria-label="주 메뉴">
           <NavLink to="/quizzes" end>퀴즈 목록</NavLink>
           <NavLink to="/quizzes/new">새 퀴즈</NavLink>
+          <NavLink to="/game">방탈출</NavLink>
           <NavLink to="/about">소개</NavLink>
         </nav>
       </header>

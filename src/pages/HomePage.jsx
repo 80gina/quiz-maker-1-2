@@ -8,6 +8,7 @@ export default function HomePage() {
       <div className="actions">
         <Button to="/quizzes/new">퀴즈 만들기</Button>
         <Button to="/quizzes" variant="ghost">목록 보기</Button>
+        <Button to="/game" variant="ghost">🌳 방탈출 게임</Button>
       </div>
     </section>
   );
