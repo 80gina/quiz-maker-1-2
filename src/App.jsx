@@ -8,6 +8,8 @@ import QuizEditPage from "./pages/QuizEditPage.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
 import GamePage from "./pages/GamePage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
 export default function App() {
   return (
@@ -15,9 +17,12 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/quizzes" element={<QuizListPage />} />
-        <Route path="/quizzes/new" element={<QuizNewPage />} />
         <Route path="/quizzes/:id" element={<QuizDetailPage />} />
-        <Route path="/quizzes/:id/edit" element={<QuizEditPage />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/quizzes/new" element={<QuizNewPage />} />
+          <Route path="/quizzes/:id/edit" element={<QuizEditPage />} />
+        </Route>
+        <Route path="/login" element={<LoginPage />} />
         <Route path="/game" element={<GamePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="*" element={<NotFoundPage />} />

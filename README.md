@@ -51,11 +51,22 @@ npm run dev
 |---|---|
 | `/` | 홈 |
 | `/quizzes` | 퀴즈 목록 (검색, 유형 필터) |
-| `/quizzes/new` | 퀴즈 등록 |
+| `/quizzes/new` | 퀴즈 등록 (로그인 필요) |
 | `/quizzes/:id` | 퀴즈 상세 (직접 풀어보기, 삭제) |
-| `/quizzes/:id/edit` | 퀴즈 수정 |
+| `/quizzes/:id/edit` | 퀴즈 수정 (로그인 필요) |
 | `/about` | 소개 |
+| `/login` | 로그인, 회원가입 |
 | 그 밖의 주소 | 404 |
+
+## 보너스 과제
+
+| 항목 | 적용 |
+|---|---|
+| 전역 상태 | 알림(`ToastProvider`)과 로그인 사용자(`AuthProvider`)를 Context로 관리 |
+| 성능 최적화 | `QuizCard`에 `React.memo`, 검색 결과에 `useMemo` |
+| 인증 | Supabase Auth 이메일 로그인. `/quizzes/new`, `/quizzes/:id/edit`는 보호 라우트, 삭제 버튼은 로그인해야 보임 |
+
+로그인은 **화면에서 막는 것**입니다. 데이터베이스 권한(RLS)은 로그인하지 않은 방문자(anon)와 로그인한 사용자(authenticated) 모두에게 읽기·쓰기를 열어 두어, 공개 키로 직접 요청하면 로그인 없이도 쓰기가 가능합니다. 연습 모드에는 로그인이 없습니다.
 
 ## 폴더 구조
 

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import AnswerCheck from "../components/AnswerCheck.jsx";
+import { useAuth } from "../components/AuthProvider.jsx";
 import Button from "../components/Button.jsx";
 import EmptyState from "../components/EmptyState.jsx";
 import ErrorState from "../components/ErrorState.jsx";
@@ -17,6 +18,7 @@ export default function QuizDetailPage() {
   const [deleteFailed, setDeleteFailed] = useState(false);
   const navigate = useNavigate();
   const toast = useToast();
+  const { user } = useAuth();
 
   if (loading) return <Loading />;
   if (error) return <ErrorState onRetry={retry} />;
@@ -46,8 +48,14 @@ export default function QuizDetailPage() {
       <QuizCard quiz={quiz} />
       <AnswerCheck key={quiz.id} answer={quiz.answer} hint={quiz.hint} />
       <div className="actions">
-        <Button to={`/quizzes/${id}/edit`}>수정</Button>
-        <Button variant="danger" onClick={handleDelete} disabled={deleting}>{deleting ? "삭제하는 중…" : "삭제"}</Button>
+        {user ? (
+          <>
+            <Button to={`/quizzes/${id}/edit`}>수정</Button>
+            <Button variant="danger" onClick={handleDelete} disabled={deleting}>{deleting ? "삭제하는 중…" : "삭제"}</Button>
+          </>
+        ) : (
+          <Button to="/login">로그인하고 수정·삭제</Button>
+        )}
         <Button to="/quizzes" variant="ghost">목록으로</Button>
       </div>
     </section>

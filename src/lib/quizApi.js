@@ -1,17 +1,12 @@
 // 데이터를 읽고 쓰는 곳은 이 파일 하나다. 화면은 저장소가 무엇인지 몰라도 된다.
-import { createClient } from "@supabase/supabase-js";
 import { createPracticeStore } from "./practiceStore.js";
-
-const url = import.meta.env.VITE_SUPABASE_URL;
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
-const configured = Boolean(url && key);
+import { client, configured } from "./supabaseClient.js";
 
 // 연습 모드는 내 컴퓨터(npm run dev)에서 설정이 없을 때만 켜진다.
 // 배포판에서 설정이 빠지면 조용히 넘어가지 않고 오류 화면이 나온다.
 export const isPractice = !configured && import.meta.env.DEV;
 
 const createSupabaseStore = () => {
-  const client = configured ? createClient(url, key) : null;
   const table = () => {
     if (!client) throw new Error("Supabase 환경변수가 설정되지 않았습니다.");
     return client.from("quizzes");

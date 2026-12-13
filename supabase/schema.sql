@@ -17,6 +17,10 @@ alter table public.quizzes enable row level security;
 create policy "quizzes open for class project" on public.quizzes
   for all to anon using (true) with check (true);
 grant select, insert, update, delete on public.quizzes to anon;
+-- 로그인한 사용자는 anon 이 아니라 authenticated 역할이 되므로 정책이 따로 필요합니다.
+create policy "quizzes open for signed-in users" on public.quizzes
+  for all to authenticated using (true) with check (true);
+grant select, insert, update, delete on public.quizzes to authenticated;
 
 -- 연습용 가상 데이터
 insert into public.quizzes (title, type, question, answer, hint, difficulty, is_public) values

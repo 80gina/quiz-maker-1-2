@@ -1,7 +1,13 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { isPractice } from "../lib/quizApi.js";
+import { useAuth } from "./AuthProvider.jsx";
+import { useToast } from "./ToastProvider.jsx";
 
 export default function Layout() {
+  const { user, signOut } = useAuth();
+  const toast = useToast();
+  const handleSignOut = () => signOut().then(() => toast("로그아웃했습니다."), (error) => toast(error.message));
+
   return (
     <>
       <header className="header">
@@ -11,6 +17,8 @@ export default function Layout() {
           <NavLink to="/quizzes/new">새 퀴즈</NavLink>
           <NavLink to="/game">방탈출</NavLink>
           <NavLink to="/about">소개</NavLink>
+          {!user && <NavLink to="/login">로그인</NavLink>}
+          {user && !isPractice && <button type="button" className="header__logout" onClick={handleSignOut}>로그아웃</button>}
         </nav>
       </header>
       {isPractice && (
