@@ -91,8 +91,16 @@ export default function GamePage() {
           <img src="/game/tree.webp" alt="도시 길가에 서 있는 큰 나무" />
           <div className="stack">
             <p>도시의 큰 나무가 시들어 가고 있어요. 뿌리 속 미로에서 문제를 풀고 <b>지혜의 씨앗</b>을 모아 나무를 구해 주세요!</p>
+            <div className="card card--main">
+              <h2>느루 대모험 (약 60분)</h2>
+              <p>숲을 걷거나 교실에서 관찰 미션 8개로 기억을 찾고, 뿌리의 미로를 지나 나무를 되살려요.</p>
+              <div className="actions">
+                <Button to="/game/adventure">대모험 시작</Button>
+                <Button to="/game/teacher" variant="ghost">선생님용 (로그인)</Button>
+              </div>
+            </div>
             <div className="card">
-              <h2>생태 미션 코스</h2>
+              <h2>뿌리의 미로 짧은 코스</h2>
               <p>나이테·뿌리·도시 숲 이야기 11문제</p>
               <div className="actions"><Button to="/game?course=eco">게임 시작</Button></div>
             </div>
