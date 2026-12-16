@@ -60,6 +60,47 @@ npm run dev
 | `/login` | 로그인, 회원가입 |
 | 그 밖의 주소 | 404 |
 
+## 화면 주소와 화면 파일 대응표
+
+주소(라우트), 그 주소가 여는 화면 파일, 데이터를 불러오는 훅, 화면이 가지는 상태를 한 표에 모았습니다. 상태 열의 "로딩/오류/빈"은 [Loading](src/components/Loading.jsx), [ErrorState](src/components/ErrorState.jsx), [EmptyState](src/components/EmptyState.jsx)로 그립니다. 라우트 정의는 [src/App.jsx](src/App.jsx)에 있습니다.
+
+| 주소 | 화면 파일 | 데이터 훅 | 화면 상태 | 로그인 |
+|---|---|---|---|---|
+| `/` | [HomePage](src/pages/HomePage.jsx) | | | 필요 없음 |
+| `/quizzes` | [QuizListPage](src/pages/QuizListPage.jsx) | `useQuizzes` | 로딩, 오류+다시 시도, 빈 목록, 검색 결과 없음 | 필요 없음 |
+| `/quizzes/:id` | [QuizDetailPage](src/pages/QuizDetailPage.jsx) | `useQuiz` | 로딩, 오류, 없는 퀴즈, 삭제 중, 삭제 실패 | 보기는 필요 없음, 수정·삭제 버튼은 로그인해야 보임 |
+| `/quizzes/new` | [QuizNewPage](src/pages/QuizNewPage.jsx) | | 입력 오류, 저장 중 | 필요 |
+| `/quizzes/:id/edit` | [QuizEditPage](src/pages/QuizEditPage.jsx) | `useQuiz` | 로딩, 입력 오류, 저장 중 | 필요 |
+| `/login` | [LoginPage](src/pages/LoginPage.jsx) | | 로그인 확인 중, 확인하는 중 | |
+| `/about` | [AboutPage](src/pages/AboutPage.jsx) | | | 필요 없음 |
+| 그 밖의 주소 | [NotFoundPage](src/pages/NotFoundPage.jsx) | | 404 | |
+
+## 로딩 상태와 제출 중 상태
+
+| 상황 | 화면 | 코드 |
+|---|---|---|
+| 목록·상세·수정 화면에서 데이터를 불러오는 중 | 돌아가는 표시와 "불러오는 중입니다…" (`role="status"`) | [Loading](src/components/Loading.jsx), [QuizListPage](src/pages/QuizListPage.jsx) |
+| 불러오기 실패 | 안내 문구와 "다시 시도" 버튼 | [ErrorState](src/components/ErrorState.jsx) |
+| 퀴즈 등록·수정 저장 중 | 제출 버튼이 **비활성**이 되고 "저장하는 중…"으로 바뀜 (두 번 눌러도 한 번만 저장) | [QuizForm](src/components/QuizForm.jsx) |
+| 로그인·회원가입 확인 중 | 버튼 비활성, "확인하는 중…" | [LoginPage](src/pages/LoginPage.jsx) |
+| 삭제 중 | 삭제 버튼 비활성, "삭제하는 중…" | [QuizDetailPage](src/pages/QuizDetailPage.jsx) |
+
+## 삭제 흐름과 결과 화면
+
+1. 퀴즈 상세 화면에서 로그인한 사용자가 **삭제**를 누르면 "퀴즈를 삭제할까요?" 확인창이 뜹니다. 취소하면 아무 일도 없습니다.
+2. 확인하면 버튼이 "삭제하는 중…"으로 바뀌고 비활성이 됩니다.
+3. 성공하면 "삭제했습니다." 알림과 함께 **퀴즈 목록(`/quizzes`)으로 이동**합니다. 마지막 퀴즈를 지웠다면 빈 목록 안내("첫 퀴즈 만들기")가 보입니다.
+4. 실패하면 상세 화면에 "삭제에 실패했습니다. 다시 시도하세요."가 보이고 버튼이 다시 켜집니다.
+5. 지운 퀴즈의 주소로 다시 들어가면 "찾는 퀴즈가 없습니다."(목록으로 버튼)가 보입니다.
+
+자동 검사 기록에는 "삭제 실패 표시", "삭제 알림", "삭제 후 목록으로, 빈 목록", "지운 퀴즈 주소"가 통과로 남아 있습니다 → [docs/verification.md](docs/verification.md#브라우저-검사). 배포 주소에서도 시험 퀴즈를 만들고 수정하고 삭제해 보았습니다.
+
+## 배포 주소 접속 확인
+
+배포 URL: https://quiz-maker-1-2.vercel.app (Vercel). 2026-12-15 20:25(한국 시각)에 명령으로 접속해 확인한 결과입니다. 자세한 기록은 [docs/verification.md](docs/verification.md#2026-12-15-배포-주소-접속-확인).
+
+> 사전평가를 요청할 때 프로젝트 URL은 이 저장소(`https://github.com/80gina/quiz-maker-1-2`)입니다.
+
 ## 보너스 과제
 
 | 항목 | 적용 |

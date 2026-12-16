@@ -74,3 +74,30 @@ dist/assets/index-DgtQrG_s.js   280.85 kB │ gzip: 89.44 kB
 375 가로 넘침: False
 최종 오류: []
 ```
+
+## 2026-12-15 배포 주소 접속 확인
+
+사전평가의 "배포 URL과 원격 접속 증거가 없다"는 지적에 대한 기록입니다. 2026-12-15 20:25(한국 시각)에 `curl`로 접속했습니다. 이 명령은 화면을 눌러 보지는 못하므로, 화면 동작은 위 "배포 주소 검사"(Playwright)를 기준으로 봅니다.
+
+```text
+$ curl -sI https://quiz-maker-1-2.vercel.app/
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 11:25:36 GMT
+Server: Vercel
+
+$ curl -s -o /dev/null -w "%{http_code} %{content_type}" https://quiz-maker-1-2.vercel.app/
+200 text/html; charset=utf-8
+$ (같은 명령) /quizzes
+200 text/html; charset=utf-8
+$ (같은 명령) /quizzes/new
+200 text/html; charset=utf-8
+$ (같은 명령) /about
+200 text/html; charset=utf-8
+$ (같은 명령) /login
+200 text/html; charset=utf-8
+$ (같은 명령) /no-such-page
+200 text/html; charset=utf-8
+```
+
+- 모든 주소가 200으로 `index.html`을 돌려주는 것은 [vercel.json](../vercel.json)의 `rewrites` 때문입니다. 주소를 직접 쳐도(새로고침해도) 화면이 열리고, 어떤 화면을 보여 줄지는 브라우저의 React Router가 정합니다. 그래서 없는 주소(`/no-such-page`)도 서버는 200이고 **404 화면은 앱이 그립니다**(위 "없는 주소는 404 화면" 검사).
+- 받은 HTML에 `<title>영드림 퀴즈 공방</title>`과 `/assets/index-….js`가 있어 배포 파일이 실제로 서비스되고 있습니다.
