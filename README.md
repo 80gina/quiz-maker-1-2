@@ -6,6 +6,10 @@
 - 보고서: [docs/보고서.md](docs/보고서.md)
 - 검사 기록: [docs/verification.md](docs/verification.md)
 
+## 🩺 사전평가 지적별 답
+
+평가 항목 16개의 부족한 점·보완을 번호별로 답했습니다: [docs/평가보완.md](docs/평가보완.md)
+
 ## 기술 스택
 
 React 19 · React Router 7 · Vite · Supabase · 순수 CSS (JavaScript)
